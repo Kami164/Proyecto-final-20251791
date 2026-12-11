@@ -1,0 +1,466 @@
+/* =========================================================
+   Hoja de Estilos UX/UI - Café El Conde Colonial
+   Paleta de 4 colores:
+   - Primario: #4A2C1D (Café Tostado)
+   - Acento:   #C86D3B (Terracota Colonial)
+   - Fondo:    #FBF7F2 (Crema Pergamino)
+   - Texto:    #231812 (Carbón Expreso)
+   Fuentes: 'Playfair Display' y 'Plus Jakarta Sans'
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --color-primario: #4A2C1D;
+    --color-acento: #C86D3B;
+    --color-fondo: #FBF7F2;
+    --color-texto: #231812;
+    --fuente-display: 'Playfair Display', serif;
+    --fuente-cuerpo: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.65;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-display);
+    color: var(--color-primario);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+#encabezado-principal {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--color-primario);
+    border-bottom: 3px solid var(--color-acento);
+    box-shadow: 0 4px 16px rgba(35, 24, 18, 0.16);
+}
+
+#encabezado-principal .navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+#encabezado-principal .navbar-brand {
+    font-family: var(--fuente-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-fondo);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#encabezado-principal .navbar-brand img {
+    width: 40px;
+    height: 40px;
+}
+
+#encabezado-principal .navbar-nav {
+    gap: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+#encabezado-principal .nav-link {
+    color: var(--color-fondo);
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#encabezado-principal .nav-link:hover,
+#encabezado-principal .nav-link.active {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+.hero-seccion {
+    position: relative;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    padding: 104px 24px;
+    border-bottom: 4px solid var(--color-acento);
+    background-image: linear-gradient(rgba(35, 24, 18, 0.74), rgba(35, 24, 18, 0.74)), url('../img/hero-cafeteria.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-seccion h1 {
+    color: var(--color-fondo);
+    font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+    max-width: 820px;
+    margin: 0 auto 20px auto;
+}
+
+.hero-seccion p {
+    font-size: 1.15rem;
+    max-width: 640px;
+    margin: 0 auto 36px auto;
+}
+
+.btn-colonial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    padding: 12px 28px;
+    border: 2px solid var(--color-acento);
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-colonial:hover {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-fondo);
+    transform: translateY(-2px);
+}
+
+.btn-colonial-claro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border: 2px solid var(--color-acento);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-colonial-claro:hover {
+    background-color: var(--color-fondo);
+    border-color: var(--color-fondo);
+    color: var(--color-primario);
+    transform: translateY(-2px);
+}
+
+.grupo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.tarjeta-cafe {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo);
+    border: 1px solid rgba(74, 44, 29, 0.28);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 14px rgba(35, 24, 18, 0.06);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tarjeta-cafe:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-acento);
+    box-shadow: 0 14px 28px rgba(35, 24, 18, 0.14);
+}
+
+.tarjeta-cafe img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.tarjeta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 26px;
+}
+
+.tarjeta-cuerpo h2,
+.tarjeta-cuerpo h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.tarjeta-cuerpo p {
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.etiqueta-destacada {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-fondo);
+    box-shadow: 0 4px 10px rgba(35, 24, 18, 0.25);
+}
+
+.precio-producto {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background-color: rgba(200, 109, 59, 0.14);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-primario);
+}
+
+.panel-contenido {
+    background-color: var(--color-fondo);
+    border: 1px solid rgba(74, 44, 29, 0.22);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 14px rgba(35, 24, 18, 0.05);
+}
+
+.panel-contenido h1,
+.panel-contenido h2 {
+    margin-bottom: 16px;
+}
+
+.panel-contenido p {
+    margin-bottom: 18px;
+}
+
+.lista-valores {
+    padding-left: 22px;
+    margin-top: 12px;
+}
+
+.lista-valores li {
+    margin-bottom: 12px;
+    padding-left: 4px;
+}
+
+.lista-valores li:first-child {
+    font-weight: 600;
+    color: var(--color-acento);
+}
+
+.caja-aside {
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+    padding: 32px;
+    border-radius: 16px;
+    border-left: 6px solid var(--color-acento);
+    box-shadow: 0 8px 20px rgba(35, 24, 18, 0.12);
+}
+
+.caja-aside h3 {
+    color: var(--color-fondo);
+    margin-bottom: 14px;
+}
+
+.caja-aside p {
+    margin-bottom: 18px;
+}
+
+.caja-aside ul {
+    padding-left: 20px;
+    margin-bottom: 24px;
+}
+
+.caja-aside li {
+    margin-bottom: 14px;
+}
+
+.caja-aside hr {
+    border-color: rgba(251, 247, 242, 0.25);
+    margin: 24px 0;
+}
+
+.tabla-servicios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    border: 1px solid var(--color-primario);
+}
+
+.tabla-servicios thead th {
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+    padding: 16px 18px;
+    text-align: left;
+    border: 1px solid var(--color-primario);
+}
+
+.tabla-servicios tbody td {
+    padding: 16px 18px;
+    border: 1px solid rgba(74, 44, 29, 0.28);
+    vertical-align: middle;
+}
+
+.tabla-servicios tbody tr:nth-child(even) {
+    background-color: rgba(200, 109, 59, 0.1);
+}
+
+.bloque-contacto {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo);
+    border: 1px solid rgba(74, 44, 29, 0.28);
+    border-radius: 16px;
+    padding: 34px;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(35, 24, 18, 0.06);
+}
+
+.bloque-contacto h2 {
+    margin-bottom: 14px;
+}
+
+.bloque-contacto h3 {
+    font-size: 1.25rem;
+    margin-top: 26px;
+    margin-bottom: 12px;
+}
+
+.bloque-contacto address {
+    background-color: rgba(200, 109, 59, 0.08);
+    border-left: 4px solid var(--color-acento);
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.bloque-contacto address p {
+    margin-bottom: 10px;
+}
+
+.bloque-contacto address p:last-child {
+    margin-bottom: 0;
+}
+
+.bloque-contacto address a {
+    color: var(--color-acento);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bloque-contacto address a:hover {
+    text-decoration: underline;
+    color: var(--color-primario);
+}
+
+.lista-horario {
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.lista-horario li {
+    margin-bottom: 10px;
+}
+
+.mapa-img {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid var(--color-primario);
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+footer {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    padding: 40px 20px;
+    margin-top: 72px;
+    border-top: 4px solid var(--color-acento);
+}
+
+.enlaces-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 24px;
+}
+
+@media (min-width: 768px) {
+    .enlaces-footer {
+        justify-content: flex-end;
+    }
+}
+
+footer a {
+    color: var(--color-acento);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 2px;
+}
+
+footer a:hover {
+    color: var(--color-fondo);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
